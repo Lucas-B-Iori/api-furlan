@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>API Furlan - Documentacao</title><style>
+:root{
+ --bg:#ffffff; --fg:#1f2328; --muted:#656d76; --border:#d0d7de; --soft:#f6f8fa;
+ --accent:#0969da; --sidebar:#f6f8fa; --chip:#eef2f6;
+ --get:#1a7f37; --post:#0969da; --put:#9a6700; --delete:#cf222e; --patch:#8250df;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg);line-height:1.6;font-size:15px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.layout{display:flex;align-items:flex-start}
+/* Sidebar */
+.sidebar{position:sticky;top:0;height:100vh;width:300px;flex:0 0 300px;background:var(--sidebar);border-right:1px solid var(--border);overflow:auto;padding:22px 16px}
+.brand{display:flex;flex-direction:column;gap:4px;margin-bottom:16px;padding:0 6px}
+.brand .name{font-weight:700;font-size:16px}
+.brand .pill{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;background:#dafbe1;color:#1a7f37;border:1px solid #b7e2c1;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;margin-top:2px}
+.search{width:100%;padding:8px 11px;margin-bottom:12px;border:1px solid var(--border);border-radius:8px;font-size:13px;background:#fff}
+.toc ul{list-style:none;margin:0;padding-left:12px}
+.toc>ul{padding-left:0}
+.toc li{margin:1px 0}
+.toc a{display:block;padding:4px 8px;border-radius:6px;color:#424a53;font-size:13.5px}
+.toc a:hover{background:#eaeef2;text-decoration:none}
+.toc a.active{background:#ddf4ff;color:#0969da;font-weight:600}
+/* Content */
+.content{flex:1;min-width:0;max-width:900px;margin:0 auto;padding:40px 48px 120px}
+.content h1{font-size:30px;font-weight:700;margin:0 0 6px}
+.content h2{font-size:22px;font-weight:650;margin:46px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--border);scroll-margin-top:20px}
+.content h3{font-size:17px;font-weight:650;margin:28px 0 10px;scroll-margin-top:20px}
+.content h4{font-size:15px;margin:26px 0 8px;scroll-margin-top:20px}
+.content p{margin:10px 0}
+.lead{color:var(--muted);font-size:16px;margin:0 0 14px}
+.basebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--soft);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin:14px 0 8px}
+.basebar .lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.basebar code{font-size:14px}
+code{font-family:ui-monospace,SFMono-Regular,"SF Mono",Consolas,"Liberation Mono",monospace;font-size:13px;background:var(--chip);border-radius:6px;padding:.15em .4em}
+pre{position:relative;background:var(--soft);border:1px solid var(--border);border-radius:10px;padding:14px 16px;overflow:auto;margin:12px 0}
+pre code{background:none;padding:0;font-size:13px;line-height:1.5;display:block}
+.copy{position:absolute;top:8px;right:8px;border:1px solid var(--border);background:#fff;color:var(--muted);border-radius:6px;font-size:11px;padding:3px 8px;cursor:pointer;opacity:0;transition:opacity .12s}
+pre:hover .copy{opacity:1}
+.copy:hover{color:var(--fg)}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:13.5px}
+th,td{border:1px solid var(--border);padding:8px 11px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:650}
+tr:nth-child(even) td{background:#fbfcfd}
+/* Endpoint badges */
+.ep{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+.badge{display:inline-block;min-width:54px;text-align:center;color:#fff;font-weight:700;font-size:11px;letter-spacing:.04em;border-radius:6px;padding:3px 8px}
+.badge.get{background:var(--get)} .badge.post{background:var(--post)} .badge.put{background:var(--put)} .badge.delete{background:var(--delete)} .badge.patch{background:var(--patch)}
+.path{background:#fff!important;border:1px solid var(--border);font-size:13.5px;padding:3px 8px}
+hr{border:none;border-top:1px solid var(--border);margin:30px 0}
+@media(max-width:900px){.sidebar{display:none}.content{padding:24px 18px}}
+</style></head>
+<body><div class="layout">
+<nav class="sidebar">
+  <div class="brand"><span class="name">API Furlan</span><span class="pill">Producao - online</span></div>
+  <input id="filtro" class="search" placeholder="Filtrar secoes..." autocomplete="off">
+  <div class="toc"><div class="toc">
+<ul>
+<li><a href="#sumario">Sumario</a></li>
+<li><a href="#1-conceitos-gerais">1. Conceitos gerais</a><ul>
+<li><a href="#11-url-base-e-ambientes">1.1 URL base e ambientes</a></li>
+<li><a href="#12-autenticacao">1.2 Autenticacao</a></li>
+<li><a href="#13-formato-de-resposta-envelope">1.3 Formato de resposta (envelope)</a></li>
+<li><a href="#14-convencoes-de-nomenclatura-e-tipos">1.4 Convencoes de nomenclatura e tipos</a></li>
+<li><a href="#15-content-types-aceitos">1.5 Content-Types aceitos</a></li>
+<li><a href="#16-codigos-http-e-formato-de-erro">1.6 Codigos HTTP e formato de erro</a></li>
+<li><a href="#17-limite-de-requisicoes-rate-limit">1.7 Limite de requisicoes (rate limit)</a></li>
+<li><a href="#18-idempotencia">1.8 Idempotencia</a></li>
+</ul>
+</li>
+<li><a href="#2-maquina-de-estados-de-pedidos">2. Maquina de estados de pedidos</a></li>
+<li><a href="#3-endpoints">3. Endpoints</a><ul>
+<li><a href="#31-saude-e-documentacao">3.1 Saude e documentacao</a></li>
+<li><a href="#32-autenticacao">3.2 Autenticacao</a></li>
+<li><a href="#33-produtos">3.3 Produtos</a></li>
+<li><a href="#34-variacoes">3.4 Variacoes</a></li>
+<li><a href="#35-imagens-de-produto">3.5 Imagens de produto</a></li>
+<li><a href="#36-categorias">3.6 Categorias</a></li>
+<li><a href="#37-marcas">3.7 Marcas</a></li>
+<li><a href="#38-estoque">3.8 Estoque</a></li>
+<li><a href="#39-precos">3.9 Precos</a></li>
+<li><a href="#310-transportadoras">3.10 Transportadoras</a></li>
+<li><a href="#311-formas-de-pagamento">3.11 Formas de pagamento</a></li>
+<li><a href="#312-clientes">3.12 Clientes</a></li>
+<li><a href="#313-pedidos">3.13 Pedidos</a></li>
+<li><a href="#314-status-de-pedido">3.14 Status de pedido</a></li>
+<li><a href="#315-rastreio">3.15 Rastreio</a></li>
+<li><a href="#316-nota-fiscal-nf-e">3.16 Nota Fiscal (NF-e)</a></li>
+</ul>
+</li>
+<li><a href="#4-dicionario-de-campos-das-entidades">4. Dicionario de campos das entidades</a><ul>
+<li><a href="#41-produto-saida">4.1 Produto (saida)</a></li>
+<li><a href="#42-pedido-completo-saida">4.2 Pedido completo (saida)</a></li>
+<li><a href="#43-item-do-pedido">4.3 Item do pedido</a></li>
+<li><a href="#44-pagamento">4.4 Pagamento</a></li>
+<li><a href="#45-comprador">4.5 Comprador</a></li>
+<li><a href="#46-entrega">4.6 Entrega</a></li>
+<li><a href="#47-faturamento-item">4.7 Faturamento (item)</a></li>
+</ul>
+</li>
+<li><a href="#5-fluxo-de-homologacao-recomendado">5. Fluxo de homologacao recomendado</a></li>
+<li><a href="#6-notas-de-homologacao-e-observacoes">6. Notas de homologacao e observacoes</a></li>
+<li><a href="#7-historico-de-versoes">7. Historico de versoes</a></li>
+</ul>
+</div>
+</div>
+</nav>
+<main class="content">
+  <div class="basebar"><span class="lbl">Base URL</span><code>https://furlan-api.hgpxgl.easypanel.host</code></div>
+  <h1 id="api-furlan-referencia-tecnica-completa">API Furlan - Referencia Tecnica Completa</h1>
+<p>Versao 1.0.0 - Documento de integracao e homologacao para o Shopping de Precos.</p>
+<p>Esta API expoe o catalogo (produtos, categorias, marcas, imagens, variacoes), estoque, precos e o ciclo de vida de pedidos (criacao, status, rastreio, nota fiscal) da loja Furlan. O Shopping de Precos consome estes endpoints. O estilo de requisicao e resposta segue o padrao da propria API do Shopping de Precos.</p>
+<hr />
+<h2 id="sumario">Sumario</h2>
+<ol>
+<li>Conceitos gerais
+   - 1.1 URL base e ambientes
+   - 1.2 Autenticacao
+   - 1.3 Formato de resposta (envelope)
+   - 1.4 Convencoes de nomenclatura e tipos
+   - 1.5 Content-Types aceitos
+   - 1.6 Codigos HTTP e formato de erro
+   - 1.7 Limite de requisicoes (rate limit)
+   - 1.8 Idempotencia</li>
+<li>Maquina de estados de pedidos</li>
+<li>Endpoints
+   - 3.1 Saude e documentacao
+   - 3.2 Autenticacao
+   - 3.3 Produtos
+   - 3.4 Variacoes
+   - 3.5 Imagens de produto
+   - 3.6 Categorias
+   - 3.7 Marcas
+   - 3.8 Estoque
+   - 3.9 Precos
+   - 3.10 Transportadoras
+   - 3.11 Formas de pagamento
+   - 3.12 Clientes
+   - 3.13 Pedidos
+   - 3.14 Status de pedido
+   - 3.15 Rastreio
+   - 3.16 Nota Fiscal (NF-e)</li>
+<li>Dicionario de campos das entidades</li>
+<li>Fluxo de homologacao recomendado</li>
+<li>Notas de homologacao e observacoes</li>
+<li>Historico de versoes</li>
+</ol>
+<hr />
+<h2 id="1-conceitos-gerais">1. Conceitos gerais</h2>
+<h3 id="11-url-base-e-ambientes">1.1 URL base e ambientes</h3>
+<p>A API esta publicada e disponivel em producao (homologacao) na URL base:</p>
+<pre><code>https://furlan-api.hgpxgl.easypanel.host
+</code></pre>
+<p>O acesso e por HTTPS. Um dominio proprio (ex.: api.furlan.com.br) pode ser adicionado futuramente sem alterar os contratos.</p>
+<p>Em desenvolvimento local:</p>
+<pre><code>http://localhost:3000
+</code></pre>
+<p>Todos os endpoints retornam <code>Content-Type: application/json; charset=utf-8</code>.</p>
+<h3 id="12-autenticacao">1.2 Autenticacao</h3>
+<p>Toda requisicao, exceto as rotas publicas (<code>GET /health</code>, <code>GET /</code>, <code>GET /docs</code> e <code>POST /auth/token</code>), exige DUAS credenciais enviadas simultaneamente nos headers:</p>
+<ol>
+<li>Basic Auth, no header <code>Authorization</code>, com <code>usuario:senha</code> codificados em base64:</li>
+</ol>
+<p><code>Authorization: Basic base64(username:password)</code></p>
+<ol start="2">
+<li>Token de desenvolvedor, em um destes headers (qualquer um e aceito):</li>
+</ol>
+<p><code>X-Client: SEU_TOKEN</code>
+   ou
+   <code>X-API-Key: SEU_TOKEN</code></p>
+<p>O header <code>X-Client</code> e o nome usado pelo Shopping de Precos; <code>X-API-Key</code> e aceito como alias para compatibilidade.</p>
+<p>Exemplo de requisicao autenticada:</p>
+<pre><code class="language-bash">curl -u furlan_prod:SUA_SENHA \
+     -H &quot;X-Client: SEU_TOKEN&quot; \
+     https://furlan-api.hgpxgl.easypanel.host/produtos
+</code></pre>
+<p>Se qualquer uma das credenciais estiver ausente ou incorreta, a resposta e <code>401 Unauthorized</code>:</p>
+<pre><code class="language-json">{ &quot;status&quot;: false, &quot;mensagem&quot;: &quot;Nao autorizado&quot; }
+</code></pre>
+<p>As credenciais (usuario, senha e token) sao fornecidas pela equipe Furlan e podem ser rotacionadas quando necessario.</p>
+<h3 id="13-formato-de-resposta-envelope">1.3 Formato de resposta (envelope)</h3>
+<p>Todas as respostas de sucesso seguem o mesmo envelope:</p>
+<pre><code class="language-json">{
+  &quot;status&quot;: true,
+  &quot;quantidade&quot;: 2,
+  &quot;registros&quot;: [ ... ]
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Descricao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>status</code></td>
+<td>boolean</td>
+<td>Sempre presente. <code>true</code> em sucesso, <code>false</code> em erro.</td>
+</tr>
+<tr>
+<td><code>quantidade</code></td>
+<td>integer</td>
+<td>Numero de itens no array <code>registros</code>.</td>
+</tr>
+<tr>
+<td><code>registros</code></td>
+<td>array</td>
+<td>Lista com os dados. Sempre um array, mesmo para um unico registro.</td>
+</tr>
+</tbody>
+</table>
+<p>Operacoes de escrita em lote podem incluir tambem um numero de <code>protocolo</code>:</p>
+<pre><code class="language-json">{ &quot;status&quot;: true, &quot;quantidade&quot;: 2, &quot;registros&quot;: [ ... ], &quot;protocolo&quot;: 1719068400000 }
+</code></pre>
+<p>Em caso de erro, o envelope e:</p>
+<pre><code class="language-json">{ &quot;status&quot;: false, &quot;mensagem&quot;: &quot;Descricao do erro&quot; }
+</code></pre>
+<h3 id="14-convencoes-de-nomenclatura-e-tipos">1.4 Convencoes de nomenclatura e tipos</h3>
+<ul>
+<li>Campos de ENTRADA (corpo de POST/PUT): aceitam PascalCase (<code>SKU</code>, <code>Titulo</code>, <code>Preco</code>) e tambem as variantes em minusculo usadas pela API real (<code>sku</code>, <code>status</code>, <code>rastreio</code>). Onde houver diferenca, ambas sao documentadas no endpoint.</li>
+<li>Campos de SAIDA (dentro de <code>registros</code>): snake_case (<code>pedido_id</code>, <code>ultima_atualizacao</code>, <code>valor_total</code>).</li>
+<li>Valores monetarios na SAIDA: numero com 2 casas decimais. Exemplo: <code>"valor_total": 89.9</code>, <code>"total_pedido": 380.88</code>. Nunca string.</li>
+<li>Datas: formato <code>YYYY-MM-DD HH:MM:SS</code> (ex.: <code>2025-06-01 10:00:00</code>). Datas de promocao usam horario completo.</li>
+<li>Booleanos sao <code>true</code>/<code>false</code>. Campos sem valor retornam <code>null</code> (exceto <code>preco_promocao</code>, que retorna <code>0</code> quando nao ha promocao, seguindo a API real).</li>
+</ul>
+<h3 id="15-content-types-aceitos">1.5 Content-Types aceitos</h3>
+<p>As rotas de escrita aceitam tanto:</p>
+<ul>
+<li><code>application/json</code> (corpo JSON), quanto</li>
+<li><code>application/x-www-form-urlencoded</code> (estilo usado pela API do Shopping de Precos).</li>
+</ul>
+<p>Em rotas de cadastro em lote (produtos), o corpo pode trazer um campo <code>produtos</code> cujo valor e um JSON em string (compativel com <code>--data-urlencode 'produtos=...'</code>).</p>
+<h3 id="16-codigos-http-e-formato-de-erro">1.6 Codigos HTTP e formato de erro</h3>
+<table>
+<thead>
+<tr>
+<th>Codigo</th>
+<th>Significado</th>
+<th>Quando ocorre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>Operacao bem-sucedida (leitura, atualizacao, upsert de recurso existente).</td>
+</tr>
+<tr>
+<td>201</td>
+<td>Created</td>
+<td>Recurso novo criado (ex.: novo produto, novo pedido).</td>
+</tr>
+<tr>
+<td>400</td>
+<td>Bad Request</td>
+<td>Campos obrigatorios ausentes, tipos invalidos, JSON malformado, transicao de status invalida.</td>
+</tr>
+<tr>
+<td>401</td>
+<td>Unauthorized</td>
+<td>Credenciais ausentes ou incorretas.</td>
+</tr>
+<tr>
+<td>404</td>
+<td>Not Found</td>
+<td>Recurso inexistente (SKU, pedido, cliente, rota).</td>
+</tr>
+<tr>
+<td>409</td>
+<td>Conflict</td>
+<td>Recurso duplicado (ex.: marca ja cadastrada).</td>
+</tr>
+<tr>
+<td>413</td>
+<td>Payload Too Large</td>
+<td>Corpo da requisicao acima de 5 MB.</td>
+</tr>
+<tr>
+<td>429</td>
+<td>Too Many Requests</td>
+<td>Limite de requisicoes por IP excedido.</td>
+</tr>
+<tr>
+<td>500</td>
+<td>Internal Server Error</td>
+<td>Erro inesperado. A resposta nunca expoe stack trace.</td>
+</tr>
+</tbody>
+</table>
+<p>Todo erro retorna o envelope de erro com <code>status: false</code> e uma <code>mensagem</code> descritiva.</p>
+<h3 id="17-limite-de-requisicoes-rate-limit">1.7 Limite de requisicoes (rate limit)</h3>
+<p>Ha um limite por IP (por padrao 300 requisicoes por minuto, configuravel). As rotas publicas <code>/health</code>, <code>/</code> e <code>/docs</code> nao contam para o limite. Ao exceder, a resposta e <code>429</code>:</p>
+<pre><code class="language-json">{ &quot;status&quot;: false, &quot;mensagem&quot;: &quot;Limite de requisicoes excedido. Tente novamente em instantes.&quot; }
+</code></pre>
+<p>Se durante a homologacao o Shopping de Precos precisar enviar rajadas maiores, o limite pode ser ajustado ou o IP de origem liberado.</p>
+<h3 id="18-idempotencia">1.8 Idempotencia</h3>
+<ul>
+<li><code>POST /produtos</code> faz upsert por <code>SKU</code>: se o SKU ja existe, atualiza (200); se nao existe, cria (201).</li>
+<li><code>POST /pedidos</code> e idempotente por <code>PedidoId</code>: chamar duas vezes com o mesmo <code>PedidoId</code> nao cria duplicata; retorna o pedido existente com status 200.</li>
+<li>Reaplicar o mesmo status a um pedido (ex.: <code>Aprovado</code> -&gt; <code>Aprovado</code>) e permitido.</li>
+</ul>
+<hr />
+<h2 id="2-maquina-de-estados-de-pedidos">2. Maquina de estados de pedidos</h2>
+<p>O status de um pedido so pode mudar conforme as transicoes abaixo. Status sao aceitos em qualquer caixa na entrada (<code>FATURADO</code>, <code>Faturado</code>, <code>faturado</code>) e normalizados internamente para a forma canonica.</p>
+<table>
+<thead>
+<tr>
+<th>Status atual</th>
+<th>Transicoes permitidas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aguardando Pagamento</td>
+<td>Aprovado, Cancelado</td>
+</tr>
+<tr>
+<td>Aprovado</td>
+<td>Faturado, Cancelado</td>
+</tr>
+<tr>
+<td>Faturado</td>
+<td>Enviado, Cancelado</td>
+</tr>
+<tr>
+<td>Enviado</td>
+<td>Entregue, Devolvido</td>
+</tr>
+<tr>
+<td>Entregue</td>
+<td>Devolvido</td>
+</tr>
+<tr>
+<td>Cancelado</td>
+<td>(estado final)</td>
+</tr>
+<tr>
+<td>Devolvido</td>
+<td>(estado final)</td>
+</tr>
+</tbody>
+</table>
+<p>Qualquer transicao fora desta tabela retorna <code>400</code>. Exemplo de transicao invalida: de <code>Entregue</code> para <code>Aprovado</code>.</p>
+<hr />
+<h2 id="3-endpoints">3. Endpoints</h2>
+<p>Convencoes desta secao: cada endpoint lista metodo e rota, se exige autenticacao, parametros de rota/query, corpo esperado (com tabela de campos), um exemplo de requisicao com <code>curl</code> e um exemplo de resposta.</p>
+<h3 id="31-saude-e-documentacao">3.1 Saude e documentacao</h3>
+<h4 id="get-health"><span class="ep"><span class="badge get">GET</span><code class="path">/health</code></span></h4>
+<p>Verifica se a API esta no ar. Publico (nao exige autenticacao).</p>
+<p>Resposta 200:</p>
+<pre><code class="language-json">{
+  &quot;status&quot;: true,
+  &quot;versao&quot;: &quot;1.0.0&quot;,
+  &quot;ambiente&quot;: &quot;production&quot;,
+  &quot;timestamp&quot;: &quot;2025-06-01T10:00:00.000Z&quot;
+}
+</code></pre>
+<h4 id="get-e-get-docs"><span class="ep"><span class="badge get">GET</span><code class="path">/ e GET /docs</code></span></h4>
+<p>Retornam a lista de endpoints disponiveis (resumo). Publicos. Uteis para inspecao rapida durante a homologacao.</p>
+<p>Resposta 200 (resumida):</p>
+<pre><code class="language-json">{
+  &quot;status&quot;: true,
+  &quot;quantidade&quot;: 38,
+  &quot;registros&quot;: [
+    { &quot;metodo&quot;: &quot;GET&quot;, &quot;rota&quot;: &quot;/produtos&quot;, &quot;descricao&quot;: &quot;Lista produtos ativos&quot; }
+  ]
+}
+</code></pre>
+<h3 id="32-autenticacao">3.2 Autenticacao</h3>
+<h4 id="post-authtoken"><span class="ep"><span class="badge post">POST</span><code class="path">/auth/token</code></span></h4>
+<p>Valida usuario e senha. Publico. Util para o cliente confirmar as credenciais antes de integrar. Nao gera token (a autenticacao e stateless, baseada em Basic + token fixo).</p>
+<p>Corpo:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Obrigatorio</th>
+<th>Descricao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Username</code></td>
+<td>string</td>
+<td>sim</td>
+<td>Usuario de acesso.</td>
+</tr>
+<tr>
+<td><code>Password</code></td>
+<td>string</td>
+<td>sim</td>
+<td>Senha de acesso.</td>
+</tr>
+</tbody>
+</table>
+<p>Exemplo:</p>
+<pre><code class="language-bash">curl -X POST https://furlan-api.hgpxgl.easypanel.host/auth/token \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{ &quot;Username&quot;: &quot;furlan_prod&quot;, &quot;Password&quot;: &quot;SUA_SENHA&quot; }'
+</code></pre>
+<p>Resposta 200:</p>
+<pre><code class="language-json">{ &quot;status&quot;: true, &quot;quantidade&quot;: 1, &quot;registros&quot;: [ { &quot;username&quot;: &quot;furlan_prod&quot;, &quot;descricao&quot;: &quot;Shopping de Precos - Homologacao&quot;, &quot;autenticado&quot;: true } ] }
+</code></pre>
+<p>Credenciais invalidas retornam <code>401</code>.</p>
+<h4 id="get-authme"><span class="ep"><span class="badge get">GET</span><code class="path">/auth/me</code></span></h4>
+<p>Retorna os dados do usuario autenticado. Exige autenticacao. Nunca retorna senha nem token.</p>
+<p>Exemplo:</p>
+<pre><code class="language-bash">curl -u furlan_prod:SUA_SENHA -H &quot;X-Client: SEU_TOKEN&quot; \
+  https://furlan-api.hgpxgl.easypanel.host/auth/me
+</code></pre>
+<p>Resposta 200:</p>
+<pre><code class="language-json">{ &quot;status&quot;: true, &quot;quantidade&quot;: 1, &quot;registros&quot;: [ { &quot;id&quot;: 1, &quot;username&quot;: &quot;furlan_prod&quot;, &quot;descricao&quot;: &quot;Shopping de Precos - Homologacao&quot; } ] }
+</code></pre>
+<h3 id="33-produtos">3.3 Produtos</h3>
+<h4 id="get-produtos"><span class="ep"><span class="badge get">GET</span><code class="path">/produtos</code></span></h4>
+<p>Lista todos os produtos ativos, ja com imagens, atributos, categoria, marca, estoque e preco agregados.</p>
+<p>Exemplo:</p>
+<pre><code class="language-bash">curl -u furlan_prod:SUA_SENHA -H &quot;X-Client: SEU_TOKEN&quot; \
+  https://furlan-api.hgpxgl.easypanel.host/produtos
+</code></pre>
+<p>Resposta 200 (um registro):</p>
+<pre><code class="language-json">{
+  &quot;status&quot;: true,
+  &quot;quantidade&quot;: 1,
+  &quot;registros&quot;: [
+    {
+      &quot;sku&quot;: &quot;FRL-PAST-001&quot;,
+      &quot;titulo&quot;: &quot;Pastilha de Freio Dianteira&quot;,
+      &quot;marca&quot;: &quot;Bosch&quot;,
+      &quot;categoria&quot;: &quot;Pastilhas de Freio&quot;,
+      &quot;descricao&quot;: &quot;Jogo de pastilhas de freio dianteiras...&quot;,
+      &quot;descricao_curta&quot;: &quot;Pastilha de freio dianteira ceramica&quot;,
+      &quot;fabricante&quot;: &quot;Bosch&quot;,
+      &quot;garantia&quot;: &quot;3 meses&quot;,
+      &quot;unidade_medida&quot;: &quot;UN&quot;,
+      &quot;ncm&quot;: &quot;87083090&quot;,
+      &quot;ean&quot;: &quot;7891234500001&quot;,
+      &quot;cest&quot;: &quot;0102200&quot;,
+      &quot;csosn&quot;: &quot;102&quot;,
+      &quot;origem&quot;: 0,
+      &quot;preco&quot;: 89.9,
+      &quot;preco_promocao&quot;: null,
+      &quot;estoque&quot;: 15,
+      &quot;peso_kg&quot;: 0.45,
+      &quot;largura_cm&quot;: 12,
+      &quot;altura_cm&quot;: 5,
+      &quot;comprimento_cm&quot;: 15,
+      &quot;tipo&quot;: &quot;variacao&quot;,
+      &quot;sku_pai&quot;: null,
+      &quot;ativo&quot;: true,
+      &quot;imagens&quot;: [ { &quot;id&quot;: 1, &quot;url&quot;: &quot;https://.../img1.jpg&quot;, &quot;ordem&quot;: 0 } ],
+      &quot;atributos&quot;: [ { &quot;tipo&quot;: &quot;Aplicacao&quot;, &quot;valor&quot;: &quot;Gol, Palio, Uno&quot; } ]
+    }
+  ]
+}
+</code></pre>
+<h4 id="get-produtossku"><span class="ep"><span class="badge get">GET</span><code class="path">/produtos/{sku}</code></span></h4>
+<p>Retorna um produto especifico pelo SKU, no mesmo formato acima. Retorna <code>404</code> se nao existir.</p>
+<table>
+<thead>
+<tr>
+<th>Parametro de rota</th>
+<th>Tipo</th>
+<th>Descricao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sku</code></td>
+<td>string</td>
+<td>Identificador unico do produto.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="post-produtos"><span class="ep"><span class="badge post">POST</span><code class="path">/produtos</code></span></h4>
+<p>Cadastra ou atualiza um produto (upsert por <code>SKU</code>). Cria estoque e preco se ainda nao existirem. Imagens e atributos, quando enviados, substituem os existentes.</p>
+<p>Aceita tres formatos de entrada:</p>
+<ul>
+<li>a) JSON com o objeto do produto direto.</li>
+<li>b) Campo <code>produtos</code> com um JSON em string (um objeto ou um array). Util com form-urlencoded.</li>
+<li>c) Campo <code>produtos</code> como array de objetos (cadastro em lote).</li>
+</ul>
+<p>Campos do corpo:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Obrigatorio</th>
+<th>Descricao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SKU</code></td>
+<td>string</td>
+<td>sim</td>
+<td>Identificador unico.</td>
+</tr>
+<tr>
+<td><code>Titulo</code></td>
+<td>string</td>
+<td>sim</td>
+<td>Nome do produto.</td>
+</tr>
+<tr>
+<td><code>Marca</code></td>
+<td>string ou int</td>
+<td>nao</td>
+<td>Nome (cria se novo) ou id da marca.</td>
+</tr>
+<tr>
+<td><code>Categoria</code></td>
+<td>string ou int</td>
+<td>nao</td>
+<td>Nome (cria se novo) ou id da categoria.</td>
+</tr>
+<tr>
+<td><code>Descricao</code></td>
+<td>string</td>
+<td>nao</td>
+<td>Descricao completa.</td>
+</tr>
+<tr>
+<td><code>DescricaoCurta</code></td>
+<td>string</td>
+<td>nao</td>
+<td>Descricao resumida.</td>
+</tr>
+<tr>
+<td><code>Fabricante</code></td>
+<td>string</td>
+<td>nao</td>
+<td>Fabricante.</td>
+</tr>
+<tr>
+<td><code>Garantia</code></td>
+<td>string</td>
+<td>nao</td>
+<td>Texto de garantia.</td>
+</tr>
+<tr>
+<td><code>UnidadeMedida</code></td>
+<td>string</td>
+<td>nao</td>
+<td>Padrao <code>UN</code>.</td>
+</tr>
+<tr>
+<td><code>NCM</code></td>
+<td>string</td>
+<td>nao</td>
+<td>Codigo NCM.</td>
+</tr>
+<tr>
+<td><code>EAN</code></td>
+<td>string</td>
+<td>nao</td>
+<td>Codigo de barras.</td>
+</tr>
+<tr>
+<td><code>CEST</code></td>
+<td>string</td>
+<td>nao</td>
+<td>Codigo CEST.</td>
+</tr>
+<tr>
+<td><code>CSOSN</code></td>
+<td>string</td>
+<td>nao</td>
+<td>Codigo CSOSN.</td>
+</tr>
+<tr>
+<td><code>Origem</code></td>
+<td>int</td>
+<td>nao</td>
+<td>0 = nacional, 1 = importado etc.</td>
+</tr>
+<tr>
+<td><code>LarguraCm</code>, <code>AlturaCm</code>, <code>ComprimentoCm</code>, <code>PesoKg</code></td>
+<td>number</td>
+<td>nao</td>
+<td>Dimensoes e peso.</td>
+</tr>
+<tr>
+<td><code>Tipo</code></td>
+<td>string</td>
+<td>nao</td>
+<td><code>simples</code>, <code>variacao</code> ou <code>kit</code>. Padrao <code>simples</code>.</td>
+</tr>
+<tr>
+<td><code>SkuPai</code></td>
+<td>string</td>
+<td>nao</td>
+<td>SKU do produto pai (se for variacao filha).</td>
+</tr>
+<tr>
+<td><code>Estoque</code></td>
+<td>int</td>
+<td>nao</td>
+<td>Estoque inicial.</td>
+</tr>
+<tr>
+<td><code>Preco</code></td>
+<td>number</td>
+<td>nao</td>
+<td>Preco inicial.</td>
+</tr>
+<tr>
+<td><code>PrecoCusto</code></td>
+<td>number</td>
+<td>nao</td>
+<td>Preco de custo.</td>
+</tr>
+<tr>
+<td><code>Imagens</code></td>
+<td>array</td>
+<td>nao</td>
+<td>Lista de URLs (string) ou objetos <code>{ "Url": "..." }</code>.</td>
+</tr>
+<tr>
+<td><code>Atributos</code></td>
+<td>array</td>
+<td>nao</td>
+<td>Lista de <code>{ "Tipo": "...", "Valor": "..." }</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Exemplo:</p>
+<pre><code class="language-bash">curl -X POST https://furlan-api.hgpxgl.easypanel.host/produtos \
+  -u furlan_prod:SUA_SENHA -H &quot;X-Client: SEU_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;SKU&quot;: &quot;FRL-NOVO-100&quot;,
+    &quot;Titulo&quot;: &quot;Bateria 60Ah&quot;,
+    &quot;Marca&quot;: &quot;Bosch&quot;,
+    &quot;Categoria&quot;: &quot;Eletrica&quot;,
+    &quot;NCM&quot;: &quot;85071000&quot;,
+    &quot;Estoque&quot;: 5,
+    &quot;Preco&quot;: 399.90,
+    &quot;Imagens&quot;: [&quot;https://exemplo.com/bat.jpg&quot;],
+    &quot;Atributos&quot;: [ { &quot;Tipo&quot;: &quot;Amperagem&quot;, &quot;Valor&quot;: &quot;60Ah&quot; } ]
+  }'
+</code></pre>
+<p>Resposta: 201 (criado) ou 200 (atualizado), com o produto no formato do <code>GET /produtos/{sku}</code>.</p>
+<p>Erros: 400 se faltar <code>SKU</code> ou <code>Titulo</code>.</p>
+<h4 id="put-produtossku"><span class="ep"><span class="badge put">PUT</span><code class="path">/produtos/{sku}</code></span></h4>
+<p>Atualizacao parcial de um produto existente. Aceita qualquer subconjunto dos campos do <code>POST</code>. Retorna 404 se o SKU nao existir.</p>
+<h4 id="delete-produtossku"><span class="ep"><span class="badge delete">DELETE</span><code class="path">/produtos/{sku}</code></span></h4>
+<p>Desativa o produto (soft delete: <code>ativo = 0</code>). O produto some das listagens, mas e preservado para manter integridade com pedidos historicos. Retorna 404 se nao existir.</p>
+<p>Resposta 200:</p>
+<pre><code class="language-json">{ &quot;status&quot;: true, &quot;quantidade&quot;: 0, &quot;registros&quot;: [], &quot;mensagem&quot;: &quot;Produto desativado&quot; }
+</code></pre>
+<h3 id="34-variacoes">3.4 Variacoes</h3>
+<h4 id="get-produtosskuvariacoes"><span class="ep"><span class="badge get">GET</span><code class="path">/produtos/{sku}/variacoes</code></span></h4>
+<p>Lista as variacoes filhas de um produto (produtos cujo <code>sku_pai</code> aponta para o SKU informado). Retorna 404 se o produto pai nao existir; lista vazia se nao houver variacoes.</p>
+<p>Resposta 200:</p>
+<pre><code class="language-json">{
+  &quot;status&quot;: true,
+  &quot;quantidade&quot;: 1,
+  &quot;registros&quot;: [
+    {
+      &quot;sku&quot;: &quot;FRL-PAST-001-D&quot;,
+      &quot;sku_pai&quot;: &quot;FRL-PAST-001&quot;,
+      &quot;titulo&quot;: &quot;Pastilha de Freio Dianteira - Dianteiro&quot;,
+      &quot;atributos&quot;: [ { &quot;tipo&quot;: &quot;Posicao&quot;, &quot;valor&quot;: &quot;Dianteiro&quot; } ],
+      &quot;estoque&quot;: 10,
+      &quot;preco&quot;: 89.9,
+      &quot;imagens&quot;: [ { &quot;url&quot;: &quot;https://.../past001d.jpg&quot; } ]
+    }
+  ]
+}
+</code></pre>
+<h3 id="35-imagens-de-produto">3.5 Imagens de produto</h3>
+<h4 id="get-produtosskuimagens"><span class="ep"><span class="badge get">GET</span><code class="path">/produtos/{sku}/imagens</code></span></h4>
+<p>Lista as imagens de um produto.</p>
+<pre><code class="language-json">{ &quot;status&quot;: true, &quot;quantidade&quot;: 2, &quot;registros&quot;: [ { &quot;id&quot;: 1, &quot;url&quot;: &quot;https://...&quot;, &quot;ordem&quot;: 0 }, { &quot;id&quot;: 2, &quot;url&quot;: &quot;https://...&quot;, &quot;ordem&quot;: 1 } ] }
+</code></pre>
+<h4 id="post-produtosskuimagens"><span class="ep"><span class="badge post">POST</span><code class="path">/produtos/{sku}/imagens</code></span></h4>
+<p>Adiciona uma imagem (por URL) ao produto.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Obrigatorio</th>
+<th>Descricao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Url</code></td>
+<td>string</td>
+<td>sim</td>
+<td>URL da imagem (string nao vazia).</td>
+</tr>
+</tbody>
+</table>
+<p>Resposta 201: <code>{ "status": true, "quantidade": 1, "registros": [ { "id": 3, "url": "https://...", "ordem": 2 } ] }</code>. Erro 400 se <code>Url</code> ausente; 404 se SKU inexistente.</p>
+<h4 id="delete-produtosskuimagensid"><span class="ep"><span class="badge delete">DELETE</span><code class="path">/produtos/{sku}/imagens/{id}</code></span></h4>
+<p>Remove a imagem <code>id</code> do produto <code>sku</code>. Verifica se a imagem pertence ao SKU; retorna 404 caso contrario.</p>
+<h3 id="36-categorias">3.6 Categorias</h3>
+<h4 id="get-categorias"><span class="ep"><span class="badge get">GET</span><code class="path">/categorias</code></span></h4>
+<p>Retorna a arvore hierarquica completa de categorias.</p>
+<pre><code class="language-json">{
+  &quot;status&quot;: true,
+  &quot;quantidade&quot;: 1,
+  &quot;registros&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;nome&quot;: &quot;Autopecas&quot;,
+      &quot;categoria_pai_id&quot;: null,
+      &quot;tem_filhos&quot;: true,
+      &quot;filhos&quot;: [
+        { &quot;id&quot;: 2, &quot;nome&quot;: &quot;Freios&quot;, &quot;categoria_pai_id&quot;: 1, &quot;tem_filhos&quot;: false, &quot;filhos&quot;: [] }
+      ]
+    }
+  ]
+}
+</code></pre>
+<h4 id="get-categoriasid"><span class="ep"><span class="badge get">GET</span><code class="path">/categorias/{id}</code></span></h4>
+<p>Retorna uma categoria especifica com seus filhos diretos. 404 se nao existir.</p>
+<h4 id="post-categorias"><span class="ep"><span class="badge post">POST</span><code class="path">/categorias</code></span></h4>
+<p>Cria uma categoria.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Obrigatorio</th>
+<th>Descricao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Nome</code></td>
+<td>string</td>
+<td>sim</td>
+<td>Nome da categoria.</td>
+</tr>
+<tr>
+<td><code>CategoriaPaiId</code></td>
+<td>int</td>
+<td>nao</td>
+<td>Id da categoria pai (deve existir).</td>
+</tr>
+</tbody>
+</table>
+<p>Resposta 201 com a categoria criada. Erro 400 se <code>Nome</code> ausente ou se <code>CategoriaPaiId</code> nao existir.</p>
+<h3 id="37-marcas">3.7 Marcas</h3>
+<h4 id="get-marcas"><span class="ep"><span class="badge get">GET</span><code class="path">/marcas</code></span></h4>
+<p>Lista as marcas ativas.</p>
+<pre><code class="language-json">{ &quot;status&quot;: true, &quot;quantidade&quot;: 2, &quot;registros&quot;: [ { &quot;id&quot;: 1, &quot;nome&quot;: &quot;Bosch&quot; }, { &quot;id&quot;: 2, &quot;nome&quot;: &quot;NGK&quot; } ] }
+</code></pre>
+<h4 id="post-marcas"><span class="ep"><span class="badge post">POST</span><code class="path">/marcas</code></span></h4>
+<p>Cria uma marca.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Obrigatorio</th>
+<th>Descricao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Nome</code></td>
+<td>string</td>
+<td>sim</td>
+<td>Nome da marca (unico).</td>
+</tr>
+</tbody>
+</table>
+<p>Resposta 201. Erro 409 se a marca ja existir; 400 se <code>Nome</code> ausente.</p>
+<h3 id="38-estoque">3.8 Estoque</h3>
+<h4 id="get-estoque"><span class="ep"><span class="badge get">GET</span><code class="path">/estoque</code></span></h4>
+<p>Lista o estoque de todos os produtos ativos.</p>
+<pre><code class="language-json">{
+  &quot;status&quot;: true,
+  &quot;quantidade&quot;: 1,
+  &quot;registros&quot;: [
+    { &quot;sku&quot;: &quot;FRL-PAST-001&quot;, &quot;estoque&quot;: 15, &quot;dias_entrega&quot;: 0, &quot;ultima_atualizacao&quot;: &quot;2025-06-01 12:00:00&quot; }
+  ]
+}
+</code></pre>
+<h4 id="get-estoquesku"><span class="ep"><span class="badge get">GET</span><code class="path">/estoque/{sku}</code></span></h4>
+<p>Estoque de um produto especifico. 404 se o SKU nao tiver registro de estoque.</p>
+<h4 id="put-estoquesku"><span class="ep"><span class="badge put">PUT</span><code class="path">/estoque/{sku}</code></span></h4>
+<p>Atualiza o estoque de um produto. Atualiza <code>ultima_atualizacao</code> automaticamente.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Obrigatorio</th>
+<th>Descricao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Estoque</code></td>
+<td>int &gt;= 0</td>
+<td>sim</td>
+<td>Quantidade em estoque.</td>
+</tr>
+<tr>
+<td><code>DiasEntrega</code></td>
+<td>int &gt;= 0</td>
+<td>nao</td>
+<td>Prazo de entrega em dias.</td>
+</tr>
+</tbody>
+</table>
+<p>Exemplo:</p>
+<pre><code class="language-bash">curl -X PUT https://furlan-api.hgpxgl.easypanel.host/estoque/FRL-PAST-001 \
+  -u furlan_prod:SUA_SENHA -H &quot;X-Client: SEU_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{ &quot;Estoque&quot;: 20, &quot;DiasEntrega&quot;: 0 }'
+</code></pre>
+<p>Erros: 400 se <code>Estoque</code> ausente ou invalido; 404 se SKU inexistente.</p>
+<h4 id="post-estoquebulk"><span class="ep"><span class="badge post">POST</span><code class="path">/estoque/bulk</code></span></h4>
+<p>Atualiza o estoque de varios produtos de uma vez. SKUs nao encontrados ou valores invalidos retornam <code>status: false</code> para o item, sem bloquear os demais.</p>
+<p>Corpo:</p>
+<pre><code class="language-json">{ &quot;produtos&quot;: [ { &quot;SKU&quot;: &quot;FRL-PAST-001&quot;, &quot;Estoque&quot;: 20 }, { &quot;SKU&quot;: &quot;FRL-DISC-002&quot;, &quot;Estoque&quot;: 5 } ] }
+</code></pre>
+<p>Resposta 200:</p>
+<pre><code class="language-json">{
+  &quot;status&quot;: true,
+  &quot;quantidade&quot;: 2,
+  &quot;registros&quot;: [
+    { &quot;SKU&quot;: &quot;FRL-PAST-001&quot;, &quot;status&quot;: true },
+    { &quot;SKU&quot;: &quot;FRL-DISC-002&quot;, &quot;status&quot;: true }
+  ],
+  &quot;protocolo&quot;: 1719068400000
+}
+</code></pre>
+<h3 id="39-precos">3.9 Precos</h3>
+<h4 id="get-precos"><span class="ep"><span class="badge get">GET</span><code class="path">/precos</code></span></h4>
+<p>Lista os precos de todos os produtos ativos. <code>preco_promocao</code> retorna <code>0</code> quando nao ha promocao (e nao <code>null</code>), seguindo a API real.</p>
+<pre><code class="language-json">{
+  &quot;status&quot;: true,
+  &quot;quantidade&quot;: 1,
+  &quot;registros&quot;: [
+    {
+      &quot;sku&quot;: &quot;FRL-PAST-001&quot;,
+      &quot;preco&quot;: 89.9,
+      &quot;preco_custo&quot;: 45.0,
+      &quot;preco_promocao&quot;: 0,
+      &quot;inicio_promocao&quot;: null,
+      &quot;termino_promocao&quot;: null,
+      &quot;ultima_atualizacao&quot;: &quot;2025-06-01 12:00:00&quot;
+    }
+  ]
+}
+</code></pre>
+<h4 id="get-precossku"><span class="ep"><span class="badge get">GET</span><code class="path">/precos/{sku}</code></span></h4>
+<p>Preco de um produto especifico. 404 se nao houver registro.</p>
+<h4 id="put-precossku"><span class="ep"><span class="badge put">PUT</span><code class="path">/precos/{sku}</code></span></h4>
+<p>Atualiza o preco de um produto.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Obrigatorio</th>
+<th>Descricao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Preco</code></td>
+<td>number &gt;= 0</td>
+<td>sim</td>
+<td>Preco de venda.</td>
+</tr>
+<tr>
+<td><code>PrecoCusto</code></td>
+<td>number &gt;= 0</td>
+<td>nao</td>
+<td>Preco de custo.</td>
+</tr>
+<tr>
+<td><code>PrecoPromocao</code></td>
+<td>number &gt;= 0</td>
+<td>nao</td>
+<td>Preco promocional. Se informado, exige as datas abaixo. Envie <code>null</code> para remover a promocao.</td>
+</tr>
+<tr>
+<td><code>InicioPromocao</code></td>
+<td>datetime</td>
+<td>condicional</td>
+<td>Inicio da promocao (<code>YYYY-MM-DD HH:MM:SS</code>). Obrigatorio se <code>PrecoPromocao</code> informado.</td>
+</tr>
+<tr>
+<td><code>TerminoPromocao</code></td>
+<td>datetime</td>
+<td>condicional</td>
+<td>Fim da promocao. Obrigatorio se <code>PrecoPromocao</code> informado.</td>
+</tr>
+</tbody>
+</table>
+<p>Exemplo:</p>
+<pre><code class="language-bash">curl -X PUT https://furlan-api.hgpxgl.easypanel.host/precos/FRL-PAST-001 \
+  -u furlan_prod:SUA_SENHA -H &quot;X-Client: SEU_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;Preco&quot;: 99.90,
+    &quot;PrecoCusto&quot;: 50.00,
+    &quot;PrecoPromocao&quot;: 79.90,
+    &quot;InicioPromocao&quot;: &quot;2025-06-01 00:00:00&quot;,
+    &quot;TerminoPromocao&quot;: &quot;2025-06-30 23:59:59&quot;
+  }'
+</code></pre>
+<p>Erros: 400 se <code>Preco</code> ausente/negativo, ou se <code>PrecoPromocao</code> for informado sem as datas; 404 se SKU inexistente.</p>
+<h4 id="post-precosbulk"><span class="ep"><span class="badge post">POST</span><code class="path">/precos/bulk</code></span></h4>
+<p>Igual ao bulk de estoque, mas para precos. Mesma estrutura de resposta com <code>protocolo</code>.</p>
+<pre><code class="language-json">{ &quot;produtos&quot;: [ { &quot;SKU&quot;: &quot;FRL-PAST-001&quot;, &quot;Preco&quot;: 99.90 }, { &quot;SKU&quot;: &quot;FRL-DISC-002&quot;, &quot;Preco&quot;: 159.90 } ] }
+</code></pre>
+<h3 id="310-transportadoras">3.10 Transportadoras</h3>
+<h4 id="get-transportadoras"><span class="ep"><span class="badge get">GET</span><code class="path">/transportadoras</code></span></h4>
+<p>Lista as transportadoras ativas.</p>
+<pre><code class="language-json">{ &quot;status&quot;: true, &quot;quantidade&quot;: 1, &quot;registros&quot;: [ { &quot;id&quot;: 1, &quot;nome&quot;: &quot;Correios PAC&quot;, &quot;codigo&quot;: &quot;PAC&quot; } ] }
+</code></pre>
+<h4 id="post-transportadoras"><span class="ep"><span class="badge post">POST</span><code class="path">/transportadoras</code></span></h4>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Obrigatorio</th>
+<th>Descricao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Nome</code></td>
+<td>string</td>
+<td>sim</td>
+<td>Nome da transportadora.</td>
+</tr>
+<tr>
+<td><code>Codigo</code></td>
+<td>string</td>
+<td>nao</td>
+<td>Codigo interno.</td>
+</tr>
+</tbody>
+</table>
+<p>Resposta 201. Erro 400 se <code>Nome</code> ausente.</p>
+<h3 id="311-formas-de-pagamento">3.11 Formas de pagamento</h3>
+<h4 id="get-formas-pagamento"><span class="ep"><span class="badge get">GET</span><code class="path">/formas-pagamento</code></span></h4>
+<p>Lista as formas de pagamento ativas.</p>
+<pre><code class="language-json">{ &quot;status&quot;: true, &quot;quantidade&quot;: 1, &quot;registros&quot;: [ { &quot;id&quot;: 1, &quot;nome&quot;: &quot;Pix&quot;, &quot;codigo&quot;: &quot;PIX&quot; } ] }
+</code></pre>
+<h4 id="post-formas-pagamento"><span class="ep"><span class="badge post">POST</span><code class="path">/formas-pagamento</code></span></h4>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Obrigatorio</th>
+<th>Descricao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Nome</code></td>
+<td>string</td>
+<td>sim</td>
+<td>Nome da forma de pagamento.</td>
+</tr>
+<tr>
+<td><code>Codigo</code></td>
+<td>string</td>
+<td>nao</td>
+<td>Codigo interno.</td>
+</tr>
+</tbody>
+</table>
+<p>Resposta 201. Erro 400 se <code>Nome</code> ausente.</p>
+<h3 id="312-clientes">3.12 Clientes</h3>
+<h4 id="get-clientesid"><span class="ep"><span class="badge get">GET</span><code class="path">/clientes/{id}</code></span></h4>
+<p>Retorna os dados de um cliente pelo id. Clientes sao criados automaticamente quando um pedido chega (a partir do objeto <code>Comprador</code>). 404 se nao existir.</p>
+<pre><code class="language-json">{
+  &quot;status&quot;: true,
+  &quot;quantidade&quot;: 1,
+  &quot;registros&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;nome&quot;: &quot;Joao da Silva&quot;,
+      &quot;documento&quot;: &quot;123.456.789-00&quot;,
+      &quot;rg_ie&quot;: null,
+      &quot;email&quot;: &quot;joao@email.com&quot;,
+      &quot;fone&quot;: null,
+      &quot;celular&quot;: &quot;11999999999&quot;,
+      &quot;endereco&quot;: &quot;Rua das Flores&quot;,
+      &quot;numero&quot;: &quot;123&quot;,
+      &quot;bairro&quot;: &quot;Centro&quot;,
+      &quot;complemento&quot;: null,
+      &quot;cidade&quot;: &quot;Sao Paulo&quot;,
+      &quot;uf&quot;: &quot;SP&quot;,
+      &quot;cep&quot;: &quot;01310-100&quot;,
+      &quot;pais&quot;: &quot;BRASIL&quot;
+    }
+  ]
+}
+</code></pre>
+<h3 id="313-pedidos">3.13 Pedidos</h3>
+<h4 id="get-pedidos-alias-get-pedidoslista"><span class="ep"><span class="badge get">GET</span><code class="path">/pedidos  (alias: GET /pedidos/lista)</code></span></h4>
+<p>Lista pedidos que sofreram atualizacao em um periodo. O filtro considera a data de ULTIMA ATUALIZACAO do pedido (nao a data de venda). O intervalo maximo entre <code>dataIni</code> e <code>dataFim</code> e de 3 dias.</p>
+<p>Query parameters:</p>
+<table>
+<thead>
+<tr>
+<th>Parametro</th>
+<th>Tipo</th>
+<th>Obrigatorio</th>
+<th>Descricao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dataIni</code></td>
+<td>datetime</td>
+<td>sim</td>
+<td>Inicio do periodo (<code>YYYY-MM-DD HH:MM:SS</code>).</td>
+</tr>
+<tr>
+<td><code>dataFim</code></td>
+<td>datetime</td>
+<td>sim</td>
+<td>Fim do periodo. Maximo de 3 dias apos <code>dataIni</code>.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>string</td>
+<td>nao</td>
+<td>Filtra por status (qualquer caixa).</td>
+</tr>
+</tbody>
+</table>
+<p>Exemplo:</p>
+<pre><code class="language-bash">curl -u furlan_prod:SUA_SENHA -H &quot;X-Client: SEU_TOKEN&quot; \
+  --get &quot;https://furlan-api.hgpxgl.easypanel.host/pedidos&quot; \
+  --data-urlencode &quot;dataIni=2025-06-01 00:00:00&quot; \
+  --data-urlencode &quot;dataFim=2025-06-03 23:59:59&quot;
+</code></pre>
+<p>Resposta 200:</p>
+<pre><code class="language-json">{
+  &quot;status&quot;: true,
+  &quot;quantidade&quot;: 1,
+  &quot;registros&quot;: [
+    {
+      &quot;plataforma_id&quot;: null,
+      &quot;plataforma_nome&quot;: null,
+      &quot;integracao_id&quot;: null,
+      &quot;pedido_id&quot;: &quot;FRL-2025-001&quot;,
+      &quot;ultima_atualizacao&quot;: &quot;2025-06-01 10:00:00&quot;,
+      &quot;status&quot;: &quot;Aprovado&quot;,
+      &quot;programa_envio&quot;: null,
+      &quot;situacao_personalizada_id&quot;: null,
+      &quot;situacao_personalizada_nome&quot;: null,
+      &quot;tem_nf&quot;: false
+    }
+  ]
+}
+</code></pre>
+<p>Erros: 400 se faltar <code>dataIni</code>/<code>dataFim</code>, se o formato de data for invalido, ou se o intervalo passar de 3 dias.</p>
+<h4 id="get-pedidospedidoid"><span class="ep"><span class="badge get">GET</span><code class="path">/pedidos/{pedidoID}</code></span></h4>
+<p>Retorna o pedido completo, com totais, itens, pagamentos, comprador, entrega e faturamento. 404 se nao existir.</p>
+<p>Resposta 200 (completa):</p>
+<pre><code class="language-json">{
+  &quot;status&quot;: true,
+  &quot;quantidade&quot;: 1,
+  &quot;registros&quot;: [
+    {
+      &quot;integracao_id&quot;: null,
+      &quot;pedido_id&quot;: &quot;FRL-2025-001&quot;,
+      &quot;observacoes&quot;: &quot;&quot;,
+      &quot;data_pedido&quot;: &quot;2025-06-01 09:30:00&quot;,
+      &quot;ultima_atualizacao&quot;: &quot;2025-06-01 10:00:00&quot;,
+      &quot;status&quot;: &quot;Aprovado&quot;,
+      &quot;situacao_personalizada_id&quot;: null,
+      &quot;situacao_personalizada_nome&quot;: null,
+      &quot;tipo_operacao&quot;: &quot;Venda&quot;,
+      &quot;moeda&quot;: &quot;R$&quot;,
+      &quot;total_sem_frete&quot;: 89.9,
+      &quot;total_frete&quot;: 15.0,
+      &quot;total_desconto&quot;: 0,
+      &quot;total_cupom&quot;: 0,
+      &quot;total_acrescimo&quot;: 0,
+      &quot;total_pedido&quot;: 104.9,
+      &quot;produtos&quot;: [
+        {
+          &quot;sequencia&quot;: 1,
+          &quot;sku&quot;: &quot;FRL-PAST-001&quot;,
+          &quot;sku_erp&quot;: &quot;FRL-PAST-001&quot;,
+          &quot;ean&quot;: &quot;7891234500001&quot;,
+          &quot;descricao&quot;: &quot;Pastilha de Freio Dianteira&quot;,
+          &quot;descricao_variacao&quot;: null,
+          &quot;qtde&quot;: 1,
+          &quot;quantidade&quot;: 1,
+          &quot;valor_unitario&quot;: 89.9,
+          &quot;desconto&quot;: 0,
+          &quot;valor_total&quot;: 89.9
+        }
+      ],
+      &quot;pagamentos&quot;: [
+        {
+          &quot;sequencia&quot;: 1,
+          &quot;data&quot;: &quot;2025-06-01 09:30:00&quot;,
+          &quot;valor&quot;: 104.9,
+          &quot;status&quot;: &quot;Aprovado&quot;,
+          &quot;bandeira&quot;: &quot;Visa&quot;,
+          &quot;operadora&quot;: &quot;Cielo&quot;,
+          &quot;identificacao&quot;: null,
+          &quot;codigo_transacao&quot;: null,
+          &quot;forma&quot;: &quot;Cartao Credito&quot;,
+          &quot;parcelas&quot;: 1
+        }
+      ],
+      &quot;comprador&quot;: {
+        &quot;apelido&quot;: null,
+        &quot;nome&quot;: &quot;Joao da Silva&quot;,
+        &quot;documento&quot;: &quot;123.456.789-00&quot;,
+        &quot;rg_ie&quot;: null,
+        &quot;endereco&quot;: &quot;Rua das Flores&quot;,
+        &quot;numero&quot;: &quot;123&quot;,
+        &quot;bairro&quot;: &quot;Centro&quot;,
+        &quot;complemento&quot;: null,
+        &quot;cidade&quot;: &quot;Sao Paulo&quot;,
+        &quot;uf&quot;: &quot;SP&quot;,
+        &quot;pais&quot;: &quot;BRASIL&quot;,
+        &quot;cep&quot;: &quot;01310-100&quot;,
+        &quot;email&quot;: &quot;joao@email.com&quot;,
+        &quot;fone&quot;: null,
+        &quot;celular&quot;: &quot;11999999999&quot;
+      },
+      &quot;entrega&quot;: {
+        &quot;nome&quot;: &quot;Joao da Silva&quot;,
+        &quot;endereco&quot;: &quot;Rua das Flores&quot;,
+        &quot;numero&quot;: &quot;123&quot;,
+        &quot;bairro&quot;: &quot;Centro&quot;,
+        &quot;complemento&quot;: null,
+        &quot;cidade&quot;: &quot;Sao Paulo&quot;,
+        &quot;uf&quot;: &quot;SP&quot;,
+        &quot;cep&quot;: &quot;01310-100&quot;,
+        &quot;email&quot;: null,
+        &quot;fone&quot;: null,
+        &quot;forma_envio&quot;: &quot;PAC&quot;,
+        &quot;transportadora&quot;: &quot;Correios PAC&quot;,
+        &quot;codigo_rastreio&quot;: null,
+        &quot;rastreio_url&quot;: null,
+        &quot;programa_envio&quot;: null,
+        &quot;limite_entrega&quot;: &quot;2025-06-10 23:59:59&quot;,
+        &quot;limite_expedicao&quot;: null
+      },
+      &quot;faturamento&quot;: []
+    }
+  ]
+}
+</code></pre>
+<h4 id="post-pedidos"><span class="ep"><span class="badge post">POST</span><code class="path">/pedidos</code></span></h4>
+<p>Cria um novo pedido. Idempotente por <code>PedidoId</code>. Toda a operacao e atomica (transacao): se algo falhar no meio, nada e salvo. Um produto com SKU inexistente NAO bloqueia a criacao (o pedido veio de um marketplace externo).</p>
+<p>Campos do corpo (nivel raiz):</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Obrigatorio</th>
+<th>Descricao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PedidoId</code></td>
+<td>string</td>
+<td>sim</td>
+<td>Identificador unico do pedido.</td>
+</tr>
+<tr>
+<td><code>Comprador</code></td>
+<td>objeto</td>
+<td>sim</td>
+<td>Dados do comprador (vira/atualiza um cliente).</td>
+</tr>
+<tr>
+<td><code>Produtos</code></td>
+<td>array</td>
+<td>sim</td>
+<td>Itens do pedido (nao vazio).</td>
+</tr>
+<tr>
+<td><code>Pagamentos</code></td>
+<td>array</td>
+<td>nao</td>
+<td>Pagamentos do pedido.</td>
+</tr>
+<tr>
+<td><code>Entrega</code></td>
+<td>objeto</td>
+<td>nao</td>
+<td>Dados de entrega.</td>
+</tr>
+<tr>
+<td><code>Status</code></td>
+<td>string</td>
+<td>nao</td>
+<td>Status inicial (padrao <code>Aguardando Pagamento</code>).</td>
+</tr>
+<tr>
+<td><code>DataPedido</code></td>
+<td>datetime</td>
+<td>nao</td>
+<td>Data da venda. Padrao: momento da criacao.</td>
+</tr>
+<tr>
+<td><code>TotalSemFrete</code>, <code>TotalFrete</code>, <code>TotalDesconto</code>, <code>TotalCupom</code>, <code>TotalAcrescimo</code>, <code>TotalPedido</code></td>
+<td>number</td>
+<td>nao</td>
+<td>Totais do pedido.</td>
+</tr>
+<tr>
+<td><code>Moeda</code></td>
+<td>string</td>
+<td>nao</td>
+<td>Padrao <code>R$</code>.</td>
+</tr>
+<tr>
+<td><code>Observacoes</code></td>
+<td>string</td>
+<td>nao</td>
+<td>Observacoes.</td>
+</tr>
+</tbody>
+</table>
+<p>Objeto <code>Comprador</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Descricao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Nome</code></td>
+<td>string</td>
+<td>Nome do comprador.</td>
+</tr>
+<tr>
+<td><code>Documento</code></td>
+<td>string</td>
+<td>CPF ou CNPJ (usado para casar cliente existente).</td>
+</tr>
+<tr>
+<td><code>RgIe</code>, <code>Email</code>, <code>Fone</code>, <code>Celular</code></td>
+<td>string</td>
+<td>Contato e documento.</td>
+</tr>
+<tr>
+<td><code>Endereco</code>, <code>Numero</code>, <code>Bairro</code>, <code>Complemento</code>, <code>Cidade</code>, <code>Uf</code>, <code>Cep</code>, <code>Pais</code></td>
+<td>string</td>
+<td>Endereco.</td>
+</tr>
+</tbody>
+</table>
+<p>Cada item de <code>Produtos</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Obrigatorio</th>
+<th>Descricao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SKU</code></td>
+<td>string</td>
+<td>sim</td>
+<td>SKU do produto.</td>
+</tr>
+<tr>
+<td><code>Quantidade</code> (ou <code>Qtde</code>)</td>
+<td>int</td>
+<td>nao</td>
+<td>Quantidade. Padrao 1.</td>
+</tr>
+<tr>
+<td><code>ValorUnitario</code></td>
+<td>number</td>
+<td>nao</td>
+<td>Valor unitario.</td>
+</tr>
+<tr>
+<td><code>Desconto</code></td>
+<td>number</td>
+<td>nao</td>
+<td>Desconto do item.</td>
+</tr>
+<tr>
+<td><code>ValorTotal</code></td>
+<td>number</td>
+<td>nao</td>
+<td>Total do item. Se ausente, calculado como <code>ValorUnitario * Quantidade - Desconto</code>.</td>
+</tr>
+<tr>
+<td><code>Sequencia</code></td>
+<td>int</td>
+<td>nao</td>
+<td>Ordem do item.</td>
+</tr>
+<tr>
+<td><code>EAN</code>, <code>Descricao</code></td>
+<td>string</td>
+<td>nao</td>
+<td>Dados do item.</td>
+</tr>
+</tbody>
+</table>
+<p>Cada item de <code>Pagamentos</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Descricao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Valor</code></td>
+<td>number</td>
+<td>Valor do pagamento.</td>
+</tr>
+<tr>
+<td><code>Status</code></td>
+<td>string</td>
+<td>Status do pagamento.</td>
+</tr>
+<tr>
+<td><code>Forma</code></td>
+<td>string</td>
+<td>Forma (Cartao Credito, Boleto, Pix etc.).</td>
+</tr>
+<tr>
+<td><code>Parcelas</code></td>
+<td>int</td>
+<td>Numero de parcelas.</td>
+</tr>
+<tr>
+<td><code>Bandeira</code>, <code>Operadora</code>, <code>Identificacao</code>, <code>Data</code>, <code>Sequencia</code></td>
+<td>varios</td>
+<td>Dados adicionais.</td>
+</tr>
+</tbody>
+</table>
+<p>Objeto <code>Entrega</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Descricao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Nome</code>, <code>Endereco</code>, <code>Numero</code>, <code>Bairro</code>, <code>Complemento</code>, <code>Cidade</code>, <code>Uf</code>, <code>Cep</code>, <code>Email</code>, <code>Fone</code></td>
+<td>string</td>
+<td>Dados de entrega.</td>
+</tr>
+<tr>
+<td><code>FormaEnvio</code></td>
+<td>string</td>
+<td>Forma de envio (PAC, SEDEX etc.).</td>
+</tr>
+<tr>
+<td><code>Transportadora</code></td>
+<td>string ou int</td>
+<td>Nome (cria se novo) ou id.</td>
+</tr>
+<tr>
+<td><code>CodigoRastreio</code>, <code>RastreioURL</code></td>
+<td>string</td>
+<td>Rastreio inicial (opcional).</td>
+</tr>
+<tr>
+<td><code>LimiteEntrega</code>, <code>LimiteExpedicao</code></td>
+<td>datetime</td>
+<td>Prazos.</td>
+</tr>
+</tbody>
+</table>
+<p>Exemplo:</p>
+<pre><code class="language-bash">curl -X POST https://furlan-api.hgpxgl.easypanel.host/pedidos \
+  -u furlan_prod:SUA_SENHA -H &quot;X-Client: SEU_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;PedidoId&quot;: &quot;FRL-2025-100&quot;,
+    &quot;DataPedido&quot;: &quot;2025-06-15 12:00:00&quot;,
+    &quot;Status&quot;: &quot;Aguardando Pagamento&quot;,
+    &quot;TotalSemFrete&quot;: 89.90,
+    &quot;TotalFrete&quot;: 15.00,
+    &quot;TotalPedido&quot;: 104.90,
+    &quot;Comprador&quot;: { &quot;Nome&quot;: &quot;Joao da Silva&quot;, &quot;Documento&quot;: &quot;123.456.789-00&quot;, &quot;Email&quot;: &quot;joao@email.com&quot;, &quot;Cidade&quot;: &quot;Sao Paulo&quot;, &quot;Uf&quot;: &quot;SP&quot;, &quot;Cep&quot;: &quot;01310-100&quot; },
+    &quot;Produtos&quot;: [ { &quot;SKU&quot;: &quot;FRL-PAST-001&quot;, &quot;Descricao&quot;: &quot;Pastilha&quot;, &quot;Quantidade&quot;: 1, &quot;ValorUnitario&quot;: 89.90, &quot;ValorTotal&quot;: 89.90 } ],
+    &quot;Pagamentos&quot;: [ { &quot;Valor&quot;: 104.90, &quot;Status&quot;: &quot;Pendente&quot;, &quot;Forma&quot;: &quot;Pix&quot;, &quot;Parcelas&quot;: 1 } ],
+    &quot;Entrega&quot;: { &quot;Nome&quot;: &quot;Joao da Silva&quot;, &quot;Cidade&quot;: &quot;Sao Paulo&quot;, &quot;Uf&quot;: &quot;SP&quot;, &quot;Transportadora&quot;: &quot;Correios PAC&quot;, &quot;FormaEnvio&quot;: &quot;PAC&quot; }
+  }'
+</code></pre>
+<p>Resposta: 201 (criado) com o pedido completo, ou 200 (ja existia, idempotente). Erros: 400 se faltar <code>PedidoId</code>, <code>Produtos</code> (nao vazio) ou <code>Comprador</code>.</p>
+<h3 id="314-status-de-pedido">3.14 Status de pedido</h3>
+<p>Atualiza o status do pedido e, quando aplicavel, os dados de nota fiscal e rastreio. Respeita a maquina de estados (secao 2).</p>
+<p>Tres rotas equivalentes (use a que for mais conveniente):</p>
+<ul>
+<li><code>PUT /pedidos/{pedidoID}/status</code></li>
+<li><code>POST /pedidos/{pedidoID}/status</code></li>
+<li><code>POST /pedidos/{pedidoID}/integracao/{integracaoID}</code> (espelha a rota real do Shopping de Precos)</li>
+</ul>
+<p>Campos do corpo (todos opcionais, exceto <code>status</code>). Aceita PascalCase e minusculo:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Alias</th>
+<th>Tipo</th>
+<th>Descricao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Status</code></td>
+<td><code>status</code></td>
+<td>string</td>
+<td>Novo status (qualquer caixa: <code>FATURADO</code>, <code>Faturado</code>...). Obrigatorio.</td>
+</tr>
+<tr>
+<td><code>Rastreio</code></td>
+<td><code>rastreio</code></td>
+<td>string</td>
+<td>Codigo de rastreio.</td>
+</tr>
+<tr>
+<td><code>Serie</code></td>
+<td><code>serie</code></td>
+<td>string</td>
+<td>Serie da NF-e.</td>
+</tr>
+<tr>
+<td><code>Nf</code></td>
+<td><code>nf</code></td>
+<td>string</td>
+<td>Numero da NF-e.</td>
+</tr>
+<tr>
+<td><code>Especie</code></td>
+<td><code>especie</code></td>
+<td>string</td>
+<td>Especie da NF-e.</td>
+</tr>
+<tr>
+<td><code>Data</code></td>
+<td><code>data</code></td>
+<td>string</td>
+<td>Data de emissao/atualizacao.</td>
+</tr>
+<tr>
+<td><code>ChaveNFE</code></td>
+<td><code>chaveNFE</code></td>
+<td>string</td>
+<td>Chave da NF-e.</td>
+</tr>
+<tr>
+<td><code>ProdutoCFOP</code></td>
+<td><code>produtoCFOP</code></td>
+<td>string</td>
+<td>CFOP do produto.</td>
+</tr>
+<tr>
+<td><code>Ie</code></td>
+<td><code>ie</code></td>
+<td>string</td>
+<td>Inscricao estadual.</td>
+</tr>
+<tr>
+<td><code>XmlNFE</code></td>
+<td><code>xmlNFE</code></td>
+<td>string</td>
+<td>XML da NF-e em base64.</td>
+</tr>
+<tr>
+<td><code>Transportadora</code></td>
+<td><code>transportadora</code></td>
+<td>string</td>
+<td>Transportadora do envio.</td>
+</tr>
+<tr>
+<td><code>FormaEnvio</code></td>
+<td><code>formaEnvio</code></td>
+<td>string</td>
+<td>Forma de envio.</td>
+</tr>
+<tr>
+<td><code>RastreioURL</code></td>
+<td><code>rastreioURL</code></td>
+<td>string</td>
+<td>URL de rastreio.</td>
+</tr>
+</tbody>
+</table>
+<p>Comportamento:</p>
+<ul>
+<li>Ao mudar para <code>Faturado</code> (ou ao enviar dados de NF), os campos <code>nf</code>, <code>serie</code>, <code>chave</code> e <code>emissao</code> sao salvos no pedido.</li>
+<li>Ao mudar para <code>Enviado</code> (ou ao enviar dados de rastreio), o rastreio e gravado e refletido na entrega.</li>
+<li><code>ultima_atualizacao</code> do pedido e sempre atualizado.</li>
+</ul>
+<p>Exemplo (estilo real, form-urlencoded, status em maiusculo):</p>
+<pre><code class="language-bash">curl -X POST &quot;https://furlan-api.hgpxgl.easypanel.host/pedidos/FRL-2025-100/integracao/1000000&quot; \
+  -u furlan_prod:SUA_SENHA -H &quot;X-Client: SEU_TOKEN&quot; \
+  --data-urlencode &quot;status=FATURADO&quot; \
+  --data-urlencode &quot;nf=1234&quot; \
+  --data-urlencode &quot;serie=1&quot; \
+  --data-urlencode &quot;chaveNFE=00000000000000000000000000000000000000000000&quot; \
+  --data-urlencode &quot;data=15/06/2025&quot;
+</code></pre>
+<p>Resposta 200 (formato da API real, com o pedido atualizado em <code>pedido</code> para conveniencia):</p>
+<pre><code class="language-json">{ &quot;status&quot;: true, &quot;quantidade&quot;: 1, &quot;registros&quot;: [ true ], &quot;pedido&quot;: { &quot;pedido_id&quot;: &quot;FRL-2025-100&quot;, &quot;status&quot;: &quot;Faturado&quot;, &quot;...&quot;: &quot;...&quot; } }
+</code></pre>
+<p>Erros: 400 se <code>Status</code> ausente, status invalido ou transicao proibida; 404 se o pedido nao existir.</p>
+<h3 id="315-rastreio">3.15 Rastreio</h3>
+<h4 id="get-pedidospedidoidrastreio"><span class="ep"><span class="badge get">GET</span><code class="path">/pedidos/{pedidoID}/rastreio</code></span></h4>
+<p>Retorna os dados de rastreio do pedido. Se ainda nao houver rastreio, retorna lista vazia.</p>
+<pre><code class="language-json">{
+  &quot;status&quot;: true,
+  &quot;quantidade&quot;: 1,
+  &quot;registros&quot;: [
+    {
+      &quot;pedido_id&quot;: &quot;FRL-2025-100&quot;,
+      &quot;codigo_rastreio&quot;: &quot;AA100833276BR&quot;,
+      &quot;transportadora&quot;: &quot;Correios&quot;,
+      &quot;forma_envio&quot;: &quot;PAC&quot;,
+      &quot;rastreio_url&quot;: &quot;https://rastreamento.correios.com.br&quot;,
+      &quot;atualizado_em&quot;: &quot;2025-06-15 12:00:00&quot;
+    }
+  ]
+}
+</code></pre>
+<h4 id="put-pedidospedidoidrastreio"><span class="ep"><span class="badge put">PUT</span><code class="path">/pedidos/{pedidoID}/rastreio</code></span></h4>
+<p>Atualiza o rastreio sem mudar o status do pedido.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Descricao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CodigoRastreio</code> (ou <code>Rastreio</code>)</td>
+<td>string</td>
+<td>Codigo de rastreio.</td>
+</tr>
+<tr>
+<td><code>Transportadora</code></td>
+<td>string</td>
+<td>Transportadora.</td>
+</tr>
+<tr>
+<td><code>FormaEnvio</code></td>
+<td>string</td>
+<td>Forma de envio.</td>
+</tr>
+<tr>
+<td><code>RastreioURL</code></td>
+<td>string</td>
+<td>URL de rastreio.</td>
+</tr>
+</tbody>
+</table>
+<p>404 se o pedido nao existir.</p>
+<p>Observacao: a forma de alimentar o rastreio automaticamente (ex.: integracao com Correios) ainda esta em definicao pela equipe Furlan. Por ora o rastreio e inserido manualmente por este endpoint ou junto da atualizacao de status.</p>
+<h3 id="316-nota-fiscal-nf-e">3.16 Nota Fiscal (NF-e)</h3>
+<h4 id="get-pedidospedidoidnfe"><span class="ep"><span class="badge get">GET</span><code class="path">/pedidos/{pedidoID}/nfe</code></span></h4>
+<p>Retorna os dados da NF-e do pedido, com o XML em base64. Se nao houver NF, retorna lista vazia. 404 se o pedido nao existir.</p>
+<pre><code class="language-json">{
+  &quot;status&quot;: true,
+  &quot;quantidade&quot;: 1,
+  &quot;registros&quot;: [
+    {
+      &quot;pedido_id&quot;: &quot;FRL-2025-100&quot;,
+      &quot;nf_numero&quot;: &quot;1234&quot;,
+      &quot;nf_serie&quot;: &quot;1&quot;,
+      &quot;nf_chave&quot;: &quot;0000...&quot;,
+      &quot;nf_emissao&quot;: &quot;2025-06-15 13:00:00&quot;,
+      &quot;xml_base64&quot;: &quot;PD94bWwgdmVyc2lvbj0i...&quot;
+    }
+  ]
+}
+</code></pre>
+<h4 id="post-pedidospedidoidnfe"><span class="ep"><span class="badge post">POST</span><code class="path">/pedidos/{pedidoID}/nfe</code></span></h4>
+<p>Associa um XML de NF-e ao pedido. O conteudo decodificado do base64 e validado (deve comecar com <code>&lt;?xml</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Obrigatorio</th>
+<th>Descricao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>XmlBase64</code> (ou <code>XmlNFE</code>)</td>
+<td>string</td>
+<td>nao</td>
+<td>XML da NF-e em base64.</td>
+</tr>
+<tr>
+<td><code>Nf</code></td>
+<td>string</td>
+<td>nao</td>
+<td>Numero da NF.</td>
+</tr>
+<tr>
+<td><code>Serie</code></td>
+<td>string</td>
+<td>nao</td>
+<td>Serie.</td>
+</tr>
+<tr>
+<td><code>ChaveNFE</code></td>
+<td>string</td>
+<td>nao</td>
+<td>Chave da NF-e.</td>
+</tr>
+<tr>
+<td><code>Emissao</code></td>
+<td>datetime</td>
+<td>nao</td>
+<td>Data de emissao.</td>
+</tr>
+</tbody>
+</table>
+<p>Resposta 201 com os dados da NF. Erros: 400 se o <code>XmlBase64</code> nao for um XML valido; 404 se o pedido nao existir.</p>
+<hr />
+<h2 id="4-dicionario-de-campos-das-entidades">4. Dicionario de campos das entidades</h2>
+<h3 id="41-produto-saida">4.1 Produto (saida)</h3>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Descricao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sku</code></td>
+<td>string</td>
+<td>Identificador unico.</td>
+</tr>
+<tr>
+<td><code>titulo</code></td>
+<td>string</td>
+<td>Nome.</td>
+</tr>
+<tr>
+<td><code>marca</code></td>
+<td>string</td>
+<td>Nome da marca.</td>
+</tr>
+<tr>
+<td><code>categoria</code></td>
+<td>string</td>
+<td>Nome da categoria.</td>
+</tr>
+<tr>
+<td><code>descricao</code>, <code>descricao_curta</code></td>
+<td>string</td>
+<td>Descricoes.</td>
+</tr>
+<tr>
+<td><code>fabricante</code>, <code>garantia</code>, <code>unidade_medida</code></td>
+<td>string</td>
+<td>Dados comerciais.</td>
+</tr>
+<tr>
+<td><code>ncm</code>, <code>ean</code>, <code>cest</code>, <code>csosn</code></td>
+<td>string</td>
+<td>Dados fiscais.</td>
+</tr>
+<tr>
+<td><code>origem</code></td>
+<td>int</td>
+<td>0 = nacional, 1 = importado etc.</td>
+</tr>
+<tr>
+<td><code>preco</code></td>
+<td>number</td>
+<td>Preco de venda.</td>
+</tr>
+<tr>
+<td><code>preco_promocao</code></td>
+<td>number ou null</td>
+<td>Preco promocional vigente.</td>
+</tr>
+<tr>
+<td><code>estoque</code></td>
+<td>int</td>
+<td>Estoque atual.</td>
+</tr>
+<tr>
+<td><code>peso_kg</code>, <code>largura_cm</code>, <code>altura_cm</code>, <code>comprimento_cm</code></td>
+<td>number</td>
+<td>Peso e dimensoes.</td>
+</tr>
+<tr>
+<td><code>tipo</code></td>
+<td>string</td>
+<td><code>simples</code>, <code>variacao</code> ou <code>kit</code>.</td>
+</tr>
+<tr>
+<td><code>sku_pai</code></td>
+<td>string ou null</td>
+<td>SKU do pai, se for variacao filha.</td>
+</tr>
+<tr>
+<td><code>ativo</code></td>
+<td>boolean</td>
+<td>Indica se o produto esta ativo.</td>
+</tr>
+<tr>
+<td><code>imagens</code></td>
+<td>array</td>
+<td><code>{ id, url, ordem }</code>.</td>
+</tr>
+<tr>
+<td><code>atributos</code></td>
+<td>array</td>
+<td><code>{ tipo, valor }</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42-pedido-completo-saida">4.2 Pedido completo (saida)</h3>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Descricao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pedido_id</code></td>
+<td>string</td>
+<td>Identificador do pedido.</td>
+</tr>
+<tr>
+<td><code>data_pedido</code></td>
+<td>datetime</td>
+<td>Data da venda.</td>
+</tr>
+<tr>
+<td><code>ultima_atualizacao</code></td>
+<td>datetime</td>
+<td>Ultima alteracao (usada no filtro de listagem).</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>string</td>
+<td>Status atual.</td>
+</tr>
+<tr>
+<td><code>tipo_operacao</code></td>
+<td>string</td>
+<td><code>Venda</code>.</td>
+</tr>
+<tr>
+<td><code>moeda</code></td>
+<td>string</td>
+<td>Moeda (<code>R$</code>).</td>
+</tr>
+<tr>
+<td><code>total_sem_frete</code>, <code>total_frete</code>, <code>total_desconto</code>, <code>total_cupom</code>, <code>total_acrescimo</code>, <code>total_pedido</code></td>
+<td>number</td>
+<td>Totais.</td>
+</tr>
+<tr>
+<td><code>produtos</code></td>
+<td>array</td>
+<td>Itens (ver 4.3).</td>
+</tr>
+<tr>
+<td><code>pagamentos</code></td>
+<td>array</td>
+<td>Pagamentos (ver 4.4).</td>
+</tr>
+<tr>
+<td><code>comprador</code></td>
+<td>objeto</td>
+<td>Dados do comprador (ver 4.5).</td>
+</tr>
+<tr>
+<td><code>entrega</code></td>
+<td>objeto</td>
+<td>Dados de entrega (ver 4.6).</td>
+</tr>
+<tr>
+<td><code>faturamento</code></td>
+<td>array</td>
+<td>Notas fiscais (ver 4.7).</td>
+</tr>
+<tr>
+<td><code>observacoes</code></td>
+<td>string</td>
+<td>Observacoes.</td>
+</tr>
+<tr>
+<td><code>integracao_id</code>, <code>situacao_personalizada_id</code>, <code>situacao_personalizada_nome</code></td>
+<td>null</td>
+<td>Campos de paridade com a API real (nao usados nesta fase).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="43-item-do-pedido">4.3 Item do pedido</h3>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Descricao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sequencia</code></td>
+<td>int</td>
+<td>Ordem do item.</td>
+</tr>
+<tr>
+<td><code>sku</code>, <code>sku_erp</code></td>
+<td>string</td>
+<td>SKU do produto.</td>
+</tr>
+<tr>
+<td><code>ean</code></td>
+<td>string</td>
+<td>Codigo de barras.</td>
+</tr>
+<tr>
+<td><code>descricao</code></td>
+<td>string</td>
+<td>Descricao do item.</td>
+</tr>
+<tr>
+<td><code>qtde</code></td>
+<td>int</td>
+<td>Quantidade (campo principal).</td>
+</tr>
+<tr>
+<td><code>quantidade</code></td>
+<td>int</td>
+<td>Alias de <code>qtde</code>.</td>
+</tr>
+<tr>
+<td><code>valor_unitario</code>, <code>desconto</code>, <code>valor_total</code></td>
+<td>number</td>
+<td>Valores.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="44-pagamento">4.4 Pagamento</h3>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Descricao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sequencia</code></td>
+<td>int</td>
+<td>Ordem.</td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td>datetime</td>
+<td>Data do pagamento.</td>
+</tr>
+<tr>
+<td><code>valor</code></td>
+<td>number</td>
+<td>Valor.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>string</td>
+<td>Status do pagamento.</td>
+</tr>
+<tr>
+<td><code>bandeira</code>, <code>operadora</code>, <code>identificacao</code>, <code>codigo_transacao</code></td>
+<td>string</td>
+<td>Dados do meio de pagamento.</td>
+</tr>
+<tr>
+<td><code>forma</code></td>
+<td>string</td>
+<td>Forma de pagamento.</td>
+</tr>
+<tr>
+<td><code>parcelas</code></td>
+<td>int</td>
+<td>Numero de parcelas.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="45-comprador">4.5 Comprador</h3>
+<p><code>apelido</code>, <code>nome</code>, <code>documento</code>, <code>rg_ie</code>, <code>endereco</code>, <code>numero</code>, <code>bairro</code>, <code>complemento</code>, <code>cidade</code>, <code>uf</code>, <code>pais</code>, <code>cep</code>, <code>email</code>, <code>fone</code>, <code>celular</code>.</p>
+<h3 id="46-entrega">4.6 Entrega</h3>
+<p><code>nome</code>, <code>endereco</code>, <code>numero</code>, <code>bairro</code>, <code>complemento</code>, <code>cidade</code>, <code>uf</code>, <code>cep</code>, <code>email</code>, <code>fone</code>, <code>forma_envio</code>, <code>transportadora</code>, <code>codigo_rastreio</code>, <code>rastreio_url</code>, <code>programa_envio</code>, <code>limite_entrega</code>, <code>limite_expedicao</code>.</p>
+<h3 id="47-faturamento-item">4.7 Faturamento (item)</h3>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Descricao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nf</code></td>
+<td>string</td>
+<td>Numero da NF.</td>
+</tr>
+<tr>
+<td><code>chave</code></td>
+<td>string</td>
+<td>Chave da NF-e.</td>
+</tr>
+<tr>
+<td><code>serie</code></td>
+<td>string</td>
+<td>Serie.</td>
+</tr>
+<tr>
+<td><code>emissao</code></td>
+<td>datetime</td>
+<td>Data de emissao.</td>
+</tr>
+<tr>
+<td><code>url_xml</code></td>
+<td>string ou null</td>
+<td>Caminho para recuperar o XML (<code>/pedidos/{id}/nfe</code>).</td>
+</tr>
+<tr>
+<td><code>url_pdf</code></td>
+<td>string ou null</td>
+<td>Reservado (nao usado nesta fase).</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-fluxo-de-homologacao-recomendado">5. Fluxo de homologacao recomendado</h2>
+<p>Sequencia sugerida para o Shopping de Precos validar a integracao de ponta a ponta:</p>
+<ol>
+<li><code>POST /auth/token</code> para confirmar as credenciais. Em seguida, usar Basic + <code>X-Client</code> em todas as chamadas.</li>
+<li><code>GET /categorias</code> para ler a arvore de categorias.</li>
+<li><code>GET /produtos</code> para listar os produtos (com imagens, atributos, estoque e preco). Conferir um por <code>GET /produtos/{sku}</code>.</li>
+<li><code>GET /estoque</code> e <code>GET /precos</code> para validar os formatos de estoque e preco.</li>
+<li>Simular uma venda: <code>POST /pedidos</code> com um pedido completo.</li>
+<li><code>GET /pedidos</code> (com filtro de data dos ultimos 3 dias) para localizar o pedido.</li>
+<li><code>GET /pedidos/{pedidoID}</code> para conferir todos os dados do pedido.</li>
+<li>Avancar o status: <code>Aprovado</code> -&gt; <code>Faturado</code> (com dados de NF) -&gt; <code>Enviado</code> (com rastreio) -&gt; <code>Entregue</code>.</li>
+<li><code>GET /pedidos/{pedidoID}/rastreio</code> e <code>GET /pedidos/{pedidoID}/nfe</code> para validar rastreio e nota.</li>
+<li>Conferir que transicoes invalidas sao bloqueadas (ex.: <code>Entregue</code> -&gt; <code>Aprovado</code> retorna 400).</li>
+</ol>
+<hr />
+<h2 id="6-notas-de-homologacao-e-observacoes">6. Notas de homologacao e observacoes</h2>
+<ul>
+<li>Valores monetarios sao sempre numericos com 2 casas (ex.: <code>89.9</code>), alinhados a API do Shopping de Precos. Internamente sao arredondados para evitar imprecisao de ponto flutuante.</li>
+<li>Status sao aceitos em qualquer caixa na entrada e devolvidos na forma canonica (<code>Aguardando Pagamento</code>, <code>Aprovado</code>, <code>Faturado</code>, <code>Enviado</code>, <code>Entregue</code>, <code>Cancelado</code>, <code>Devolvido</code>).</li>
+<li>A autenticacao aceita <code>X-Client</code> (padrao do Shopping de Precos) e <code>X-API-Key</code> (compatibilidade).</li>
+<li>As rotas de pedido possuem aliases para casar tanto com o estilo do plano quanto com o estilo real (<code>/pedidos</code> e <code>/pedidos/lista</code>; <code>PUT/POST .../status</code> e <code>POST .../integracao/{id}</code>).</li>
+<li>A listagem de pedidos filtra por data de ultima atualizacao, com intervalo maximo de 3 dias.</li>
+<li>Produtos com SKU inexistente em um pedido nao bloqueiam a criacao do pedido, pois a venda pode vir de um marketplace externo.</li>
+<li>Os produtos atualmente carregados sao exemplos realistas de autopecas. Os produtos reais da Furlan serao carregados na homologacao, sem alterar os contratos dos endpoints.</li>
+<li>Campos como <code>integracao_id</code>, <code>situacao_personalizada_*</code>, <code>programa_envio</code>, <code>url_pdf</code> existem para paridade de formato com a API real e retornam <code>null</code> nesta fase.</li>
+<li>Ponto em aberto pela equipe Furlan: a forma de alimentar o rastreio automaticamente. Hoje e manual via endpoint.</li>
+</ul>
+<hr />
+<h2 id="7-historico-de-versoes">7. Historico de versoes</h2>
+<table>
+<thead>
+<tr>
+<th>Versao</th>
+<th>Data</th>
+<th>Mudancas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.0.0</td>
+<td>2025-06</td>
+<td>Versao inicial para homologacao. Catalogo completo, estoque, precos, pedidos, status, rastreio e NF-e. Formato alinhado a API real do Shopping de Precos.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p>Documento gerado para a integracao Furlan x Shopping de Precos. Em caso de duvida sobre qualquer campo ou comportamento, a equipe Furlan pode esclarecer e, se necessario, ajustar a API antes do fechamento da homologacao.</p>
+</main>
+</div>
+<script>
+const f=document.getElementById('filtro');
+const links=[...document.querySelectorAll('.toc a')];
+if(f){f.addEventListener('input',()=>{const q=f.value.toLowerCase();links.forEach(a=>{a.closest('li').style.display=a.textContent.toLowerCase().includes(q)?'':'none';});});}
+// copy buttons
+document.querySelectorAll('pre').forEach(pre=>{const b=document.createElement('button');b.className='copy';b.textContent='copiar';b.onclick=()=>{navigator.clipboard.writeText(pre.querySelector('code').innerText);b.textContent='copiado';setTimeout(()=>b.textContent='copiar',1200);};pre.appendChild(b);});
+// active section on scroll
+const heads=[...document.querySelectorAll('.content h2, .content h3')];
+const map={};links.forEach(a=>{const id=decodeURIComponent(a.getAttribute('href')||'').replace('#','');if(id)map[id]=a;});
+const obs=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('active'));const a=map[e.target.id];if(a)a.classList.add('active');}});},{rootMargin:'0px 0px -75% 0px'});
+heads.forEach(h=>obs.observe(h));
+</script>
+</body></html>
